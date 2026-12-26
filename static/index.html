@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfraTrack — Gestion des incidents IT</title><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="mark">IT</div><div><strong>InfraTrack</strong><small>IT Operations</small></div></div>
+ <nav aria-label="Navigation">
+  <button class="nav active" data-view="all">Vue d’ensemble</button>
+  <button class="nav" data-view="open">Incidents actifs</button>
+  <button class="nav" data-view="breached">SLA dépassés</button>
+  <button class="nav" data-view="resolved">Incidents résolus</button>
+ </nav>
+ <div class="sidebar-foot"><span class="dot"></span> Démonstration locale<br><small>Données fictives · SQLite</small></div>
+</aside>
+<main>
+<header class="topbar"><div><p class="eyebrow">Exploitation IT</p><h1>Gestion des incidents</h1></div><button class="primary" id="new">+ Nouvel incident</button></header>
+<div id="error" role="alert" hidden></div>
+<section class="metrics" aria-label="Indicateurs">
+ <article><span>Incidents actifs</span><strong id="active">—</strong><small>Non résolus</small></article>
+ <article><span>Priorité critique P1</span><strong id="p1">—</strong><small>Intervention prioritaire</small></article>
+ <article><span>SLA dépassés</span><strong id="breached">—</strong><small>Incidents actifs</small></article>
+ <article><span>Temps moyen de résolution</span><strong id="mttr">—</strong><small>Tickets résolus</small></article>
+</section>
+<section class="overview" aria-label="Répartition des incidents">
+ <article class="panel"><div class="panel-header"><h2>Incidents par priorité</h2><span class="muted">Actifs</span></div><div id="priority-chart" class="bars"></div></article>
+ <article class="panel"><div class="panel-header"><h2>État du portefeuille</h2><span class="muted">Tous les incidents</span></div><div id="status-chart" class="bars"></div></article>
+</section>
+<section class="panel tickets">
+ <div class="panel-header"><div><h2 id="table-title">Tous les incidents</h2><span id="count" class="muted"></span></div><button class="secondary" id="export">Exporter CSV</button></div>
+ <div class="filters"><label>Rechercher<input id="search" type="search" placeholder="Titre, service, responsable…"></label><label>Priorité<select id="priority"><option value="">Toutes</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label><label>Statut<select id="status"><option value="">Tous</option><option>Ouvert</option><option>En cours</option><option>En attente</option><option>Résolu</option></select></label></div>
+ <div class="table-wrap"><table><thead><tr><th>Incident</th><th>Service</th><th>Priorité</th><th>Statut</th><th>Responsable</th><th>SLA résolution</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div id="empty" hidden>Aucun incident correspondant.</div>
+</section>
+<footer>InfraTrack · Portfolio technique de Redha Ferdi</footer>
+</main></div>
+<dialog id="dialog">
+ <form id="form">
+  <div class="dialog-header"><h2 id="form-title">Nouvel incident</h2><button type="button" class="ghost" id="close" aria-label="Fermer">×</button></div>
+  <div id="form-error" role="alert" hidden></div>
+  <label>Titre<input name="title" maxlength="140" required></label>
+  <div class="form-grid"><label>Service<select name="service"><option>Infrastructure</option><option>Réseau</option><option>Sécurité</option><option>Applicatif</option><option>Support</option></select></label>
+  <label>Priorité<select name="priority"><option>P1</option><option>P2</option><option selected>P3</option><option>P4</option></select></label>
+  <label>Responsable<input name="assignee" maxlength="140" required></label><label>Statut<select name="status"><option>Ouvert</option><option>En cours</option><option>En attente</option><option>Résolu</option></select></label></div>
+  <label>Description<textarea name="description" rows="4" maxlength="2000"></textarea></label>
+  <div class="dialog-actions"><button type="button" class="secondary" id="cancel">Annuler</button><button type="submit" class="primary" id="save">Enregistrer</button></div>
+ </form>
+</dialog>
+</body></html>
