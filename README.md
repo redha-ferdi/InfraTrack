@@ -45,7 +45,6 @@ P1 : 4 h ; P2 : 8 h ; P3 : 24 h ; P4 : 72 h. Le délai de résolution est calcul
 
 Il s'agit d'une application de démonstration originale, pas d'un outil MAIDIS ni d'une preuve de déploiement en production. Toutes les données d'exemple sont fictives.
 
-**Redha Ferdi — Infrastructure & Operations / IT Architecture / Cybersecurity**
 
 ## Vérification de l'interface
 
@@ -56,3 +55,11 @@ pip install playwright
 python -m playwright install chromium
 python tests/browser_smoke.py
 ```
+
+<!-- pinkred:signature:start -->
+Projet personnel de démonstration technique, développé dans le cadre de ma veille technologique et de ma démarche d'amélioration continue. Les scénarios sont documentés et validés dans un environnement de laboratoire contrôlé.
+
+La validation porte exclusivement sur les scénarios explicitement testés ; les limites, prérequis et éléments non testés restent indiqués dans la documentation.
+
+**Redha Ferdi | pinkred**
+<!-- pinkred:signature:end -->
