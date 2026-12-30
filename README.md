@@ -1,10 +1,8 @@
 # InfraTrack — IT Incident Management
 
-<!-- pinkred:identity:start -->
 **pinkred InfraTrack — Redha Ferdi**
 
 *IT Operations · Gestion des incidents, SLA et pilotage des services*
-<!-- pinkred:identity:end -->
 
 Application web originale de suivi des incidents IT, développée pour un portfolio technique orienté exploitation, infrastructure, qualité de service et automatisation.
 
@@ -49,12 +47,11 @@ P1 : 4 h ; P2 : 8 h ; P3 : 24 h ; P4 : 72 h. Le délai de résolution est calcul
 
 **Attention : démonstration locale uniquement.** Le serveur écoute sur 127.0.0.1 et ne dispose pas d'authentification, de contrôle d'accès multi-utilisateur, de gestion de pièces jointes, de journal d'audit complet ni de TLS. Ne pas exposer sur Internet ou utiliser pour des données réelles sans durcissement, authentification, autorisation, audit et déploiement adaptés.
 
-Il s'agit d'une application de démonstration originale, pas d'un outil MAIDIS ni d'une preuve de déploiement en production. Toutes les données d'exemple sont fictives.
-
+InfraTrack est une application de démonstration sur données fictives ; elle n'est pas qualifiée pour un usage en production.
 
 ## Vérification de l'interface
 
-12 tests Python de logique et d'API ont été exécutés avec succès pendant la création du dépôt ; le contrôle de syntaxe JavaScript a également réussi. Le binaire Chromium n'était pas disponible dans cet environnement, donc le test navigateur n'a pas pu être exécuté localement. Un scénario Playwright optionnel est inclus et configuré dans GitHub Actions :
+Les 12 tests Python de logique et d'API ainsi que le contrôle de syntaxe JavaScript ont réussi. La recette navigateur reste à exécuter. Un scénario Playwright optionnel est inclus et configuré dans GitHub Actions :
 
 ```bash
 pip install playwright
@@ -62,12 +59,8 @@ python -m playwright install chromium
 python tests/browser_smoke.py
 ```
 
-<!-- pinkred:signature:start -->
-Projet personnel de démonstration technique, développé dans le cadre de ma veille technologique et de ma démarche d'amélioration continue. Les scénarios sont documentés et validés dans un environnement de laboratoire contrôlé.
-
-La validation porte exclusivement sur les scénarios explicitement testés ; les limites, prérequis et éléments non testés restent indiqués dans la documentation.
+Projet personnel de démonstration technique, développé dans le cadre de ma veille technologique et de ma démarche d'amélioration continue.
 
 **Redha Ferdi — Infrastructure & Operations / IT Architecture / Cybersecurity**
 
 **Redha Ferdi | pinkred**
-<!-- pinkred:signature:end -->
